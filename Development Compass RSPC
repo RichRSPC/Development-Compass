@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Development Compass – RS Performance Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f1eb;
+      color: #2c2c2c;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .page-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      text-align: center;
+      padding: 40px 0 32px;
+    }
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .logo-wrap svg {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+    }
+    .site-header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #1e4f52;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .site-header .tagline {
+      font-size: 1rem;
+      color: #777;
+    }
+
+    /* --- CARDS --- */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    /* --- INTRO --- */
+    .intro-card p {
+      margin-bottom: 14px;
+      color: #444;
+      font-size: 0.97rem;
+    }
+    .intro-card p:last-of-type { margin-bottom: 0; }
+
+    /* --- FIELDS --- */
+    .field-row {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .field-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 7px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #333;
+      transition: border-color 0.2s;
+      background: #fafafa;
+    }
+    .field-group input:focus {
+      outline: none;
+      border-color: #2d6a6f;
+      background: #fff;
+    }
+
+    /* --- SCALE LEGEND --- */
+    .scale-legend {
+      background: #f0ece4;
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      align-items: center;
+    }
+    .scale-legend .legend-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .scale-legend .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+    .scale-legend .legend-item {
+      font-size: 0.84rem;
+      color: #666;
+    }
+    .scale-legend .legend-item strong { color: #333; font-weight: 600; }
+
+    /* --- SECTION CARDS --- */
+    .section-card {
+      background: #fff;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .section-body { padding: 6px 26px 22px; }
+
+    /* --- QUESTIONS --- */
+    .question-block {
+      padding: 16px 0;
+      border-bottom: 1px solid #f0ece4;
+    }
+    .question-block:last-child { border-bottom: none; }
+    .question-text {
+      font-size: 0.96rem;
+      color: #333;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .radio-group { display: flex; gap: 7px; flex-wrap: wrap; }
+    .radio-option { flex: 1; min-width: 58px; max-width: 108px; }
+    .radio-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .radio-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 9px 5px;
+      border-radius: 10px;
+      border: 1.5px solid #e0dcd4;
+      background: #fafaf8;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .radio-option label:hover { border-color: #aaa; background: #f5f2ec; }
+    .radio-option input[type="radio"]:checked + label {
+      background: #e8f4f5;
+      border-color: #2d6a6f;
+    }
+    .radio-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      background: #fff;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .radio-option input[type="radio"]:checked + label .radio-dot {
+      border-color: #2d6a6f;
+      background: #2d6a6f;
+    }
+    .radio-option input[type="radio"]:checked + label .radio-dot::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .radio-num { font-size: 0.76rem; font-weight: 700; color: #999; }
+    .radio-option input[type="radio"]:checked + label .radio-num { color: #2d6a6f; }
+    .radio-label-text { font-size: 0.68rem; color: #aaa; line-height: 1.3; }
+    .radio-option input[type="radio"]:checked + label .radio-label-text { color: #2d6a6f; }
+
+    /* --- UNANSWERED --- */
+    .question-block.unanswered .question-text { color: #c0392b; }
+    .question-block.unanswered .radio-option label { border-color: #e8a89e; background: #fdf5f4; }
+
+    /* --- PROGRESS --- */
+    .progress-bar-wrapper { background: #e8e3db; border-radius: 99px; height: 6px; margin: 10px 0 6px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: #2d6a6f; border-radius: 99px; transition: width 0.3s ease; width: 0%; }
+    .progress-text { font-size: 0.8rem; color: #aaa; text-align: right; margin-bottom: 22px; }
+
+    /* --- SUBMIT --- */
+    .submit-section { text-align: center; padding: 18px 0 6px; }
+    .btn-submit {
+      background: #2d6a6f; color: #fff;
+      border: none; padding: 15px 46px;
+      border-radius: 50px; font-family: inherit;
+      font-size: 1.02rem; font-weight: 600;
+      cursor: pointer; letter-spacing: 0.3px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(45,106,111,0.3);
+    }
+    .btn-submit:hover { background: #1e4f52; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45,106,111,0.35); }
+    .submit-note { margin-top: 10px; font-size: 0.82rem; color: #bbb; }
+
+    /* --- RESULTS --- */
+    #results-section { display: none; }
+    .results-header { text-align: center; padding: 44px 0 28px; }
+    .results-header .results-logo { display: flex; justify-content: center; margin-bottom: 20px; }
+    .results-header .results-logo svg { width: 60px; height: 60px; border-radius: 8px; }
+    .results-header h2 { font-size: 1.85rem; font-weight: 700; color: #1e4f52; margin-bottom: 6px; }
+    .results-header .results-subtitle { font-size: 0.97rem; color: #777; }
+
+    .results-intro-card {
+      background: #fff; border-radius: 14px;
+      padding: 26px 30px; margin-bottom: 26px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      font-size: 0.94rem; color: #444; line-height: 1.75;
+    }
+
+    /* Strengths */
+    .strengths-section { margin-bottom: 28px; }
+    .strengths-section h3 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #bbb; margin-bottom: 12px; }
+    .strength-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .strength-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 500;
+      background: #f0faf6; color: #2a7a5a;
+      border: 1.5px solid #c8ebd9;
+    }
+    .strength-score { font-weight: 700; font-size: 0.8rem; background: #2a7a5a; color: #fff; border-radius: 50px; padding: 2px 8px; }
+
+    /* Focus areas */
+    .focus-section h3 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #bbb; margin-bottom: 12px; }
+    .focus-card { background: #fff; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); overflow: hidden; }
+    .focus-card-header { padding: 18px 26px 16px; border-left: 5px solid #ccc; }
+    .focus-rank { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.7; margin-bottom: 4px; }
+    .focus-card-header h4 { font-size: 1.1rem; font-weight: 700; color: #1e1e1e; margin-bottom: 3px; }
+    .focus-dimension-name { font-size: 0.8rem; color: #999; }
+    .score-dots { display: flex; gap: 4px; margin-top: 9px; }
+    .score-dot { width: 9px; height: 9px; border-radius: 50%; background: #e0dcd4; }
+    .score-dot.filled { background: currentColor; }
+    .focus-card-body { padding: 0 26px 22px; }
+    .focus-card-body p { font-size: 0.93rem; color: #444; line-height: 1.75; margin-bottom: 14px; }
+    .tip-box {
+      background: #f7f5ef; border-radius: 10px;
+      padding: 14px 18px; font-size: 0.87rem;
+      color: #555; line-height: 1.65;
+      border-left: 3px solid #c5b28a;
+    }
+    .tip-box strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #8a7050; margin-bottom: 5px; }
+
+    /* --- SHARE SECTION --- */
+    .share-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .share-section h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e4f52;
+      margin-bottom: 8px;
+    }
+    .share-intro {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+    .share-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .share-field {
+      flex: 1;
+      min-width: 180px;
+    }
+    .share-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 6px;
+    }
+    .share-field input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: #333;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+    .share-field input:focus {
+      outline: none;
+      border-color: #2d6a6f;
+      background: #fff;
+    }
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-email {
+      background: #2d6a6f; color: #fff;
+      border: none; padding: 12px 28px;
+      border-radius: 50px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      box-shadow: 0 3px 10px rgba(45,106,111,0.25);
+    }
+    .btn-email:hover { background: #1e4f52; transform: translateY(-1px); }
+    .btn-print {
+      background: transparent; color: #555;
+      border: 1.5px solid #ccc; padding: 12px 28px;
+      border-radius: 50px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-print:hover { border-color: #888; color: #333; }
+    .share-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #bbb;
+      font-style: italic;
+    }
+    .email-error {
+      font-size: 0.82rem;
+      color: #c0392b;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* --- RESTART --- */
+    .restart-section { text-align: center; padding: 28px 0 14px; }
+    .btn-restart {
+      background: transparent; color: #aaa;
+      border: 1.5px solid #ddd; padding: 11px 28px;
+      border-radius: 50px; font-family: inherit;
+      font-size: 0.87rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-restart:hover { border-color: #aaa; color: #666; }
+
+    .footer-note { text-align: center; padding: 20px 0 0; font-size: 0.8rem; color: #ccc; }
+
+    /* --- PRINT STYLES --- */
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .page-wrapper { padding: 0; max-width: 100%; }
+      #questionnaire-section { display: none !important; }
+      #results-section { display: block !important; }
+      .share-section, .restart-section, .footer-note { display: none; }
+      .results-header { padding: 20px 0 16px; }
+      .results-header svg { width: 54px !important; height: 54px !important; }
+      .results-header h2 { font-size: 1.5rem; }
+      .focus-card, .results-intro-card, .card {
+        box-shadow: none;
+        border: 1px solid #e0dcd4;
+        break-inside: avoid;
+      }
+      .btn-submit, .btn-email, .btn-print, .btn-restart { display: none; }
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 540px) {
+      .card { padding: 22px 18px; }
+      .section-body { padding: 6px 18px 18px; }
+      .site-header h1 { font-size: 1.75rem; }
+      .radio-group { gap: 5px; }
+      .radio-option { min-width: 50px; }
+      .radio-label-text { font-size: 0.62rem; }
+      .share-section { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="logo-wrap">
+      <!-- RS Performance Coaching Logo -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="RS Performance Coaching">
+        <defs>
+          <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#777777"/>
+            <stop offset="50%" stop-color="#cccccc"/>
+            <stop offset="100%" stop-color="#e0e0e0"/>
+          </linearGradient>
+          <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#dedede"/>
+            <stop offset="55%" stop-color="#c0c0c0"/>
+            <stop offset="100%" stop-color="#989898"/>
+          </linearGradient>
+          <linearGradient id="textGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d8d8d8"/>
+            <stop offset="100%" stop-color="#a8a8a8"/>
+          </linearGradient>
+        </defs>
+        <!-- Background -->
+        <rect width="200" height="200" rx="24" fill="#3a3a3a"/>
+        <!-- Arc swoosh -->
+        <path d="M 34,152 A 112,112 0 0 1 166,38"
+              stroke="url(#arcGrad)" stroke-width="10"
+              fill="none" stroke-linecap="round"/>
+        <!-- RS lettering -->
+        <text x="101" y="118"
+              font-family="Arial Black, Arial, sans-serif"
+              font-size="78" font-weight="900"
+              fill="url(#textGrad)"
+              text-anchor="middle">RS</text>
+        <!-- Performance Coaching -->
+        <text x="101" y="158"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="15.5" font-weight="700"
+              fill="#c4c4c4"
+              text-anchor="middle">Performance Coaching</text>
+      </svg>
+    </div>
+    <h1>Your Development Compass</h1>
+    <p class="tagline">A personal reflection on what matters most to you right now</p>
+  </header>
+
+  <!-- ===== QUESTIONNAIRE ===== -->
+  <div id="questionnaire-section">
+
+    <div class="card intro-card">
+      <p>This isn't a test. There are no right or wrong answers, and nobody else needs to see your results unless you choose to share them.</p>
+      <p>Take about ten to fifteen minutes on your own. Read each statement and score it based on how honestly true it feels <em>right now</em> – not how you'd like it to be, or how you think it should be. The more honest you are, the more useful your results will be.</p>
+      <p>At the end, you'll see the three areas where a bit of focus could make the biggest difference to how you feel and how effectively you work.</p>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="user-name">Your name <span style="color:#bbb;font-weight:400">(optional)</span></label>
+          <input type="text" id="user-name" placeholder="e.g. Sarah" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label for="manager-name">Your manager's name <span style="color:#bbb;font-weight:400">(optional – for sharing later)</span></label>
+          <input type="text" id="manager-name" placeholder="e.g. James" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label for="manager-email">Manager's email <span style="color:#bbb;font-weight:400">(optional – for sharing later)</span></label>
+          <input type="email" id="manager-email" placeholder="manager@company.com" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-legend">
+      <span class="legend-label">Scale</span>
+      <div class="legend-items">
+        <span class="legend-item"><strong>1</strong> Not really</span>
+        <span class="legend-item"><strong>2</strong> A little</span>
+        <span class="legend-item"><strong>3</strong> Somewhat</span>
+        <span class="legend-item"><strong>4</strong> Mostly</span>
+        <span class="legend-item"><strong>5</strong> Definitely</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrapper">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-text" id="progress-text">0 of 24 questions answered</div>
+
+    <div id="questions-container"></div>
+
+    <div class="submit-section">
+      <button class="btn-submit" onclick="submitQuestionnaire()">See my results</button>
+      <p class="submit-note">Please answer all 24 questions before continuing</p>
+    </div>
+
+  </div>
+
+  <!-- ===== RESULTS ===== -->
+  <div id="results-section">
+    <div class="results-header">
+      <div class="results-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="RS Performance Coaching">
+          <defs>
+            <linearGradient id="arcGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#777777"/>
+              <stop offset="50%" stop-color="#cccccc"/>
+              <stop offset="100%" stop-color="#e0e0e0"/>
+            </linearGradient>
+            <linearGradient id="textGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#dedede"/>
+              <stop offset="55%" stop-color="#c0c0c0"/>
+              <stop offset="100%" stop-color="#989898"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" rx="24" fill="#3a3a3a"/>
+          <path d="M 34,152 A 112,112 0 0 1 166,38" stroke="url(#arcGrad2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <text x="101" y="118" font-family="Arial Black, Arial, sans-serif" font-size="78" font-weight="900" fill="url(#textGrad3)" text-anchor="middle">RS</text>
+          <text x="101" y="158" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#c4c4c4" text-anchor="middle">Performance Coaching</text>
+        </svg>
+      </div>
+      <h2 id="results-title">Your Development Compass</h2>
+      <p class="results-subtitle" id="results-subtitle"></p>
+    </div>
+
+    <div class="results-intro-card" id="results-intro"></div>
+
+    <div class="strengths-section">
+      <h3>Where you're doing well</h3>
+      <div class="strength-pills" id="strengths-container"></div>
+    </div>
+
+    <div class="focus-section">
+      <h3>Your three focus areas</h3>
+      <div id="focus-container"></div>
+    </div>
+
+    <!-- ===== SHARE WITH MANAGER ===== -->
+    <div class="share-section">
+      <h3>Share with your line manager</h3>
+      <p class="share-intro">Sharing these results with your manager can be a great starting point for a development conversation. You're always in control of what you share and when – this is entirely your choice.</p>
+      <div class="share-fields">
+        <div class="share-field">
+          <label for="share-manager-name">Manager's name</label>
+          <input type="text" id="share-manager-name" placeholder="e.g. James">
+        </div>
+        <div class="share-field">
+          <label for="share-manager-email">Manager's email address</label>
+          <input type="email" id="share-manager-email" placeholder="manager@company.com">
+        </div>
+      </div>
+      <div class="share-buttons">
+        <button class="btn-email" onclick="emailResults()">Email my results</button>
+        <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <p class="email-error" id="email-error">Please enter a valid manager email address to send.</p>
+      <p class="share-note">Clicking "Email my results" opens your email app with a pre-written summary ready to send. Click Send in your email app to complete.</p>
+      <div id="copy-fallback" style="display:none; margin-top:14px; padding:14px; background:#f5f5f5; border-radius:8px; border:1px solid #ddd;">
+        <p style="font-size:0.85rem; color:#555; margin:0 0 10px;">If your email app didn't open, copy the message below and paste it into a new email to your manager:</p>
+        <textarea id="copy-text" style="width:100%; height:220px; font-size:0.8rem; padding:8px; border:1px solid #ccc; border-radius:6px; resize:vertical; font-family:monospace;" readonly></textarea>
+        <button onclick="copyToClipboard()" style="margin-top:8px; padding:8px 18px; background:#2d6a6f; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:0.85rem;">Copy to clipboard</button>
+        <span id="copy-confirm" style="display:none; margin-left:10px; color:#2d6a6f; font-size:0.85rem; font-weight:600;">Copied!</span>
+      </div>
+    </div>
+
+    <div class="restart-section">
+      <button class="btn-restart" onclick="restart()">Start again</button>
+    </div>
+
+    <p class="footer-note">Your results are private and stored only in this browser tab. Nothing is sent anywhere automatically.</p>
+  </div>
+
+</div>
+
+<script>
+  // =========================================================
+  // DATA
+  // =========================================================
+  const SCALE_LABELS = ['Not really', 'A little', 'Somewhat', 'Mostly', 'Definitely'];
+
+  const dimensions = [
+    {
+      id: 0,
+      name: "Self-Awareness",
+      color: "#4a7fa5",
+      bgColor: "#edf4f9",
+      questions: [
+        "I have a clear sense of what I'm naturally good at",
+        "I understand what gives me energy and what depletes it",
+        "I'm aware of the effect my behaviour has on those around me"
+      ],
+      focusTitle: "Understanding Yourself Better",
+      focusText: "Self-awareness sits at the heart of almost everything else. When you know what you're good at, what energises you, and how you come across to others, you can make choices that actually work for you. A simple place to start: at the end of each day this week, jot down one thing that gave you energy and one thing that drained it. Over time, patterns emerge – and those patterns are genuinely useful.",
+      tip: "Try asking someone you trust: 'What do you think I do best, and when do I seem at my most effective?' You might be surprised by what they see."
+    },
+    {
+      id: 1,
+      name: "Relationships & Connection",
+      color: "#4d8f6e",
+      bgColor: "#eef6f1",
+      questions: [
+        "I feel genuinely connected to the people I work with",
+        "I find it easy to be open and honest with my colleagues",
+        "I feel well supported by the people around me at work"
+      ],
+      focusTitle: "Strengthening Your Connections",
+      focusText: "Strong working relationships aren't just pleasant to have – they're one of the most powerful predictors of both happiness and effectiveness at work. Connection doesn't have to mean being best friends with everyone. It means feeling like you genuinely belong and that people have your back. Even small gestures – a proper conversation, a bit of genuine curiosity about someone's life – can shift things more than you'd expect.",
+      tip: "Pick one relationship at work that could be a little warmer or stronger. Think about one small, concrete thing you could do this week to move it in that direction."
+    },
+    {
+      id: 2,
+      name: "Energy & Wellbeing",
+      color: "#c0703e",
+      bgColor: "#faf3ee",
+      questions: [
+        "I generally feel energised and well through my working week",
+        "I'm able to switch off from work and properly recharge",
+        "I take reasonable care of myself day to day"
+      ],
+      focusTitle: "Looking After Your Energy",
+      focusText: "Everything else on this list depends on how well you're looking after yourself. Sleep, movement, downtime, and proper rest aren't extras – they're the engine. If you feel consistently drained, it's worth asking honestly: what is eating my energy right now, and what would genuinely restore it? This isn't about being perfect; it's about being a bit more intentional.",
+      tip: "Identify one thing that reliably restores your energy – a walk, a break from screens, time with people you enjoy – and protect some space for it this week."
+    },
+    {
+      id: 3,
+      name: "Purpose & Meaning",
+      color: "#7060a0",
+      bgColor: "#f3f0f9",
+      questions: [
+        "My work feels meaningful and worthwhile to me",
+        "I have a clear sense of how what I do makes a difference",
+        "I feel proud of the contribution I make"
+      ],
+      focusTitle: "Finding More Meaning in Your Work",
+      focusText: "Doing work that feels meaningful is one of the biggest drivers of satisfaction and sustained effort. Meaning doesn't always come from the grand things – it often lives in smaller moments: helping someone navigate something difficult, doing a job well, being part of something bigger than yourself. If meaning feels a bit distant right now, it might be worth exploring what actually matters to you and whether your current work gives you enough of it.",
+      tip: "Think back to a moment at work when you felt most useful or most alive. What were you doing? Who were you helping? That's usually a clue to where your meaning lives."
+    },
+    {
+      id: 4,
+      name: "Growth & Learning",
+      color: "#9a7230",
+      bgColor: "#faf6ee",
+      questions: [
+        "I feel like I'm genuinely learning and stretching myself at work",
+        "I'm encouraged to develop as a person, not just in my role",
+        "I take time to reflect on my experiences and what they teach me"
+      ],
+      focusTitle: "Keeping Yourself Growing",
+      focusText: "People who keep learning tend to be more resilient, more engaged, and more satisfied over time. Growth doesn't have to look dramatic or involve formal training courses. It might be a conversation with someone whose experience you respect, a book that challenges your thinking, a stretch project, or simply taking twenty minutes to reflect on what a recent experience taught you.",
+      tip: "Name one thing you'd genuinely love to get better at – in your role or as a person. What's one small step you could take in the next couple of weeks?"
+    },
+    {
+      id: 5,
+      name: "Impact & Contribution",
+      color: "#4a6895",
+      bgColor: "#eef1f8",
+      questions: [
+        "I feel that my contributions are genuinely noticed and valued",
+        "I believe I make a positive difference to the people around me",
+        "I feel confident sharing my ideas and speaking up when it matters"
+      ],
+      focusTitle: "Feeling Your Contribution Matters",
+      focusText: "There's something deeply motivating about feeling that what you do is noticed and that you make a real difference. If this feels lacking, it might be worth having a direct conversation with your manager about how your contributions land. It's also worth looking for opportunities where your strengths can show up more visibly – not to show off, but because doing your best work matters.",
+      tip: "Ask yourself: where do I add the most value? Is there a way to do more of that, or to make it more visible to the people who need to see it?"
+    },
+    {
+      id: 6,
+      name: "Autonomy & Voice",
+      color: "#9a4e72",
+      bgColor: "#f9eef4",
+      questions: [
+        "I have enough freedom to do my work in a way that suits me",
+        "I feel my voice is heard and my opinions are taken seriously",
+        "I feel trusted to get on with things in the way I think best"
+      ],
+      focusTitle: "Taking Ownership and Being Heard",
+      focusText: "People do their best work when they feel trusted and when they believe their voice counts. If you're feeling constrained or unheard, it's worth separating the things you can influence from those you can't. Sometimes there are conversations we've been putting off that, once had, change everything. Other times, it's about finding small pockets of ownership within your current situation.",
+      tip: "Is there a conversation you've been avoiding that, if you had it, would give you more freedom or more voice? What's actually stopping you from having it?"
+    },
+    {
+      id: 7,
+      name: "Resilience & Adaptability",
+      color: "#2e8c7e",
+      bgColor: "#ecf7f5",
+      questions: [
+        "When things are tough, I'm able to keep going without losing myself",
+        "I adapt reasonably well when things change unexpectedly",
+        "I'm able to recover from setbacks without it weighing on me for too long"
+      ],
+      focusTitle: "Building Your Capacity to Bounce Back",
+      focusText: "Resilience isn't about being tough or pretending things don't affect you. It's about having the habits, relationships, and perspective that help you recover when they do. The good news is resilience can be built deliberately. Knowing what helps you reset, who you can turn to when things are rough, and how to keep a sense of perspective are all skills – and skills can be practised.",
+      tip: "Think about the last time you bounced back from something difficult. What actually helped? Is there a way to build more of that into your day-to-day life?"
+    }
+  ];
+
+  // Store results globally for email sharing
+  let _lastScores = null;
+
+  // =========================================================
+  // BUILD QUESTIONS
+  // =========================================================
+  const totalQuestions = dimensions.length * 3;
+
+  function buildQuestionnaire() {
+    const container = document.getElementById('questions-container');
+
+    dimensions.forEach((dim, dimIndex) => {
+      const sectionCard = document.createElement('div');
+      sectionCard.className = 'section-card';
+
+      const header = document.createElement('div');
+      header.className = 'section-header';
+      header.style.background = dim.color;
+      header.innerHTML = `<div class="section-num">${dimIndex + 1}</div><h2>${dim.name}</h2>`;
+      sectionCard.appendChild(header);
+
+      const body = document.createElement('div');
+      body.className = 'section-body';
+
+      dim.questions.forEach((qText, qi) => {
+        const globalIndex = dimIndex * 3 + qi;
+        const block = document.createElement('div');
+        block.className = 'question-block';
+        block.id = `q-block-${globalIndex}`;
+
+        const qP = document.createElement('p');
+        qP.className = 'question-text';
+        qP.textContent = qText;
+        block.appendChild(qP);
+
+        const radioGroup = document.createElement('div');
+        radioGroup.className = 'radio-group';
+
+        for (let val = 1; val <= 5; val++) {
+          const option = document.createElement('div');
+          option.className = 'radio-option';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = `q_${globalIndex}`;
+          input.id = `q_${globalIndex}_${val}`;
+          input.value = val;
+          input.addEventListener('change', onAnswerChange);
+
+          const label = document.createElement('label');
+          label.htmlFor = `q_${globalIndex}_${val}`;
+          label.innerHTML = `
+            <div class="radio-dot"></div>
+            <span class="radio-num">${val}</span>
+            <span class="radio-label-text">${SCALE_LABELS[val - 1]}</span>
+          `;
+
+          option.appendChild(input);
+          option.appendChild(label);
+          radioGroup.appendChild(option);
+        }
+
+        block.appendChild(radioGroup);
+        body.appendChild(block);
+      });
+
+      sectionCard.appendChild(body);
+      container.appendChild(sectionCard);
+    });
+  }
+
+  function onAnswerChange() {
+    updateProgress();
+    const idx = parseInt(this.name.split('_')[1]);
+    const block = document.getElementById(`q-block-${idx}`);
+    if (block) block.classList.remove('unanswered');
+  }
+
+  function updateProgress() {
+    let answered = 0;
+    for (let i = 0; i < totalQuestions; i++) {
+      if (Array.from(document.querySelectorAll(`input[name="q_${i}"]`)).some(r => r.checked)) answered++;
+    }
+    const pct = (answered / totalQuestions) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = `${answered} of ${totalQuestions} questions answered`;
+  }
+
+  // =========================================================
+  // SUBMIT
+  // =========================================================
+  function submitQuestionnaire() {
+    let allAnswered = true;
+    let firstUnanswered = null;
+
+    for (let i = 0; i < totalQuestions; i++) {
+      const checked = Array.from(document.querySelectorAll(`input[name="q_${i}"]`)).some(r => r.checked);
+      const block = document.getElementById(`q-block-${i}`);
+      if (!checked) {
+        allAnswered = false;
+        block.classList.add('unanswered');
+        if (!firstUnanswered) firstUnanswered = block;
+      } else {
+        block.classList.remove('unanswered');
+      }
+    }
+
+    if (!allAnswered) {
+      firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const dimScores = dimensions.map((dim, dimIndex) => {
+      let total = 0;
+      for (let qi = 0; qi < 3; qi++) {
+        const selected = Array.from(document.querySelectorAll(`input[name="q_${dimIndex * 3 + qi}"]`)).find(r => r.checked);
+        total += parseInt(selected.value);
+      }
+      return { dim, score: total / 3, total };
+    });
+
+    _lastScores = dimScores;
+
+    // Pre-fill sharing fields from intro fields
+    const manName = document.getElementById('manager-name').value.trim();
+    const manEmail = document.getElementById('manager-email').value.trim();
+    if (manName) document.getElementById('share-manager-name').value = manName;
+    if (manEmail) document.getElementById('share-manager-email').value = manEmail;
+
+    showResults(dimScores);
+  }
+
+  // =========================================================
+  // RESULTS
+  // =========================================================
+  function showResults(dimScores) {
+    const name = document.getElementById('user-name').value.trim();
+    const sorted = [...dimScores].sort((a, b) => a.score - b.score);
+    const focusAreas = sorted.slice(0, 3);
+    const strengths = sorted.slice(-2).reverse();
+
+    document.getElementById('questionnaire-section').style.display = 'none';
+    const resultsSection = document.getElementById('results-section');
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+    document.getElementById('results-title').textContent = name
+      ? `${name}'s Development Compass`
+      : 'Your Development Compass';
+
+    document.getElementById('results-subtitle').textContent =
+      "Based on your honest answers, here's where to focus your energy";
+
+    const avgOverall = dimScores.reduce((s, d) => s + d.score, 0) / dimScores.length;
+    let introText = '';
+    if (avgOverall >= 4) {
+      introText = `${name ? name + ', you' : 'You'}'ve scored yourself well overall, which suggests things are going fairly well right now. Even so, there are areas below where a little extra attention could make a meaningful difference.`;
+    } else if (avgOverall >= 3) {
+      introText = `${name ? name + ', your' : 'Your'} responses paint a mixed picture – which is completely normal. Some areas are working well and some less so. The three focus areas below are the ones most worth your attention right now.`;
+    } else {
+      introText = `${name ? name + ', it' : 'It'} looks like things may feel a bit challenging across several areas at the moment. That's worth acknowledging, not ignoring. Start with one of the focus areas below – small steps in the right direction really do add up.`;
+    }
+
+    document.getElementById('results-intro').innerHTML = `<p>${introText}</p>`;
+
+    // Strengths
+    const strengthsContainer = document.getElementById('strengths-container');
+    strengthsContainer.innerHTML = '';
+    strengths.forEach(s => {
+      const pill = document.createElement('div');
+      pill.className = 'strength-pill';
+      pill.innerHTML = `<span>${s.dim.name}</span><span class="strength-score">${s.score.toFixed(1)}</span>`;
+      strengthsContainer.appendChild(pill);
+    });
+
+    // Focus areas
+    const focusContainer = document.getElementById('focus-container');
+    focusContainer.innerHTML = '';
+    const rankLabels = ['Most important focus', 'Second focus area', 'Third focus area'];
+
+    focusAreas.forEach((item, i) => {
+      const roundedScore = Math.round(item.score * 2) / 2;
+      let dotsHtml = '';
+      for (let d = 1; d <= 5; d++) {
+        dotsHtml += `<div class="score-dot ${d <= roundedScore ? 'filled' : ''}" style="color: ${item.dim.color}"></div>`;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'focus-card';
+      card.innerHTML = `
+        <div class="focus-card-header" style="border-left-color: ${item.dim.color}; background: ${item.dim.bgColor}">
+          <div class="focus-rank" style="color: ${item.dim.color}">${rankLabels[i]}</div>
+          <h4 style="color: ${item.dim.color}">${item.dim.focusTitle}</h4>
+          <div class="focus-dimension-name">${item.dim.name} &bull; Score: ${item.score.toFixed(1)} / 5</div>
+          <div class="score-dots">${dotsHtml}</div>
+        </div>
+        <div class="focus-card-body">
+          <p>${item.dim.focusText}</p>
+          <div class="tip-box">
+            <strong>A practical next step</strong>
+            ${item.dim.tip}
+          </div>
+        </div>
+      `;
+      focusContainer.appendChild(card);
+    });
+  }
+
+  // =========================================================
+  // EMAIL RESULTS
+  // =========================================================
+  function emailResults() {
+    const errEl = document.getElementById('email-error');
+    const managerEmail = document.getElementById('share-manager-email').value.trim();
+    const managerName = document.getElementById('share-manager-name').value.trim();
+    const userName = document.getElementById('user-name').value.trim();
+
+    if (!managerEmail || !managerEmail.includes('@')) {
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    if (!_lastScores) return;
+
+    const sorted = [..._lastScores].sort((a, b) => a.score - b.score);
+    const focusAreas = sorted.slice(0, 3);
+    const strengths = sorted.slice(-2).reverse();
+
+    const personName = userName || 'A team member';
+    const greeting = managerName ? `Hi ${managerName},` : 'Hi,';
+    const divider = `----------------------------------------------------------------`;
+
+    let emailBody = `${greeting}\n\n`;
+    emailBody += `${personName} has completed the Development Compass questionnaire and chosen to share their results with you.\n\n`;
+    emailBody += `This is a self-reflection tool — it's a starting point for a development conversation, not a performance assessment. The scores reflect how ${personName} sees things right now, and the focus areas are the ones they'd most like to work on.\n\n`;
+
+    emailBody += `${divider}\n`;
+    emailBody += `OVERVIEW OF ALL SCORES\n`;
+    emailBody += `${divider}\n\n`;
+    _lastScores.forEach(d => {
+      const bar = '█'.repeat(Math.round(d.score)) + '░'.repeat(5 - Math.round(d.score));
+      emailBody += `${d.dim.name.padEnd(28)} ${bar}  ${d.score.toFixed(1)} / 5\n`;
+    });
+
+    emailBody += `\n${divider}\n`;
+    emailBody += `THREE FOCUS AREAS\n`;
+    emailBody += `${divider}\n\n`;
+    focusAreas.forEach((item, i) => {
+      emailBody += `${i + 1}. ${item.dim.name.toUpperCase()} — ${item.dim.focusTitle}  (score: ${item.score.toFixed(1)} / 5)\n\n`;
+      emailBody += `${item.dim.focusText}\n\n`;
+      emailBody += `Practical next step:\n${item.dim.tip}\n\n`;
+      if (i < focusAreas.length - 1) emailBody += `- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n`;
+    });
+
+    emailBody += `${divider}\n`;
+    emailBody += `AREAS OF STRENGTH\n`;
+    emailBody += `${divider}\n\n`;
+    strengths.forEach(s => {
+      emailBody += `${s.dim.name} (${s.score.toFixed(1)} / 5) — ${s.dim.focusTitle}\n`;
+    });
+
+    emailBody += `\n${divider}\n\n`;
+    emailBody += `To make the most of this, ask ${personName} which of the three focus areas feels most important to them right now, and what kind of support would actually help.\n\n`;
+    emailBody += `Results generated by the RS Performance Coaching Development Compass.\n`;
+
+    const subject = encodeURIComponent(`${personName} – Development Compass Results`);
+    const body = encodeURIComponent(emailBody);
+    const mailtoLink = `mailto:${managerEmail}?subject=${subject}&body=${body}`;
+
+    // Try to open email client via a temporary link (more reliable than window.location.href)
+    const a = document.createElement('a');
+    a.href = mailtoLink;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Show copy fallback after a short delay in case the email app didn't open
+    const fallback = document.getElementById('copy-fallback');
+    const copyText = document.getElementById('copy-text');
+    const emailSubject = `Subject: ${personName} – Development Compass Results\nTo: ${managerEmail}\n\n`;
+    copyText.value = emailSubject + emailBody;
+    setTimeout(() => { fallback.style.display = 'block'; }, 1200);
+  }
+
+  function copyToClipboard() {
+    const copyText = document.getElementById('copy-text');
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value).then(() => {
+      document.getElementById('copy-confirm').style.display = 'inline';
+      setTimeout(() => { document.getElementById('copy-confirm').style.display = 'none'; }, 2500);
+    }).catch(() => {
+      document.execCommand('copy');
+      document.getElementById('copy-confirm').style.display = 'inline';
+      setTimeout(() => { document.getElementById('copy-confirm').style.display = 'none'; }, 2500);
+    });
+  }
+
+  // =========================================================
+  // RESTART
+  // =========================================================
+  function restart() {
+    document.getElementById('results-section').style.display = 'none';
+    document.getElementById('questionnaire-section').style.display = 'block';
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('input[type="text"], input[type="email"]').forEach(i => i.value = '');
+    document.querySelectorAll('.question-block').forEach(b => b.classList.remove('unanswered'));
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-text').textContent = '0 of 24 questions answered';
+    _lastScores = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================
+  // INIT
+  // =========================================================
+  buildQuestionnaire();
+</script>
+
+</body>
+</html>
